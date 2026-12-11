@@ -1,4 +1,5 @@
 ﻿# Network Shock Replay
+ A deterministic network simulation platform for replaying bandwidth disruptions, detecting network shocks and comparing baseline versus buffer-aware adaptive streaming policies.
 
 Network Shock Replay compares a throughput baseline with a buffer-aware adaptive
 policy using the same segment profile and the same deterministic network trace.
