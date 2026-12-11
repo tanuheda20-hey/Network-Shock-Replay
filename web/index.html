@@ -1,0 +1,73 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Network Shock Replay Desk</title>
+<link rel="stylesheet" href="/desk.css">
+<script src="/replay.js" defer></script>
+<script src="/player.js" defer></script>
+</head>
+<body>
+<header><span>PLAYBACK ENGINEERING</span><h1>Network Shock Replay</h1><p>Replay the same clip against the same network trace to compare playback policies.</p></header>
+<main>
+  <section class="lesson" aria-labelledby="lesson-title">
+    <div class="lesson-screen">
+      <video id="sample-video" playsinline muted preload="auto" aria-label="Animated football training drill">
+        <source src="/media/training-ground.mp4" type="video/mp4">
+      </video>
+      <p id="playback-overlay" hidden>Buffering · waiting for the next chunk</p>
+    </div>
+    <div>
+      <h2 id="lesson-title">Can the match keep playing?</h2>
+      <p>The player starts with a short buffer. Compare high and lower quality through a simulated slowdown.</p>
+      <div class="play-choices">
+        <button type="button" id="play-high">Play high quality</button>
+        <button type="button" id="play-low" class="secondary">Play lower quality</button>
+        <button type="button" id="pause-demo" class="secondary" disabled>Stop</button>
+      </div>
+      <p id="lesson-status" role="status">Try both choices under the same simulated slowdown.</p>
+      <details>
+        <summary>Try your own video</summary>
+        <label>Original video <input id="own-high" type="file" accept="video/*"></label>
+        <label>Lower-quality copy of the same video <input id="own-low" type="file" accept="video/*" disabled></label>
+        <button type="button" id="use-sample" class="secondary" hidden>Use bundled sample</button>
+      </details>
+    </div>
+  </section>
+  <h2 class="lab-title">Compare playback policies</h2>
+  <p>Baseline and adaptive runs use the same clip, trace, and playback simulation.</p>
+  <form id="controls">
+    <label>Segment profile <select id="clip" required></select></label>
+    <label>Network Scenario <select id="scenario"><option value="">Normal trace</option></select></label>
+    <label>Normal / custom trace <select id="trace" required></select></label>
+    <button type="submit" id="run-button">Run replay</button>
+  </form>
+  <p id="scenario-description" class="hint" aria-live="polite"></p>
+  <p id="status" role="status" aria-live="polite">Loading clips, traces, and scenarios…</p>
+  <section id="results" hidden aria-label="Replay results">
+    <div class="section-heading"><h2>Playback comparison</h2><button id="download-experiment" type="button" class="secondary">Download Experiment JSON</button></div>
+    <table>
+      <caption>Actual replay metrics</caption>
+      <thead><tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Adaptive</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table>
+    <section class="insights" aria-labelledby="insights-title">
+      <h2 id="insights-title">What happened in this replay</h2>
+      <ul id="insights"></ul>
+    </section>
+    <section class="timeline" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Playback timeline</h2>
+      <p class="legend"><span class="bandwidth">Bandwidth</span><span class="baseline">Baseline</span><span class="candidate">Adaptive</span><span class="drop">Bandwidth drop</span><span class="loss">Signal loss</span><span class="recovery">Recovery</span><span class="stall">Rebuffering</span></p>
+      <canvas id="chart" role="img" aria-label="Aligned network bandwidth, buffer, and bitrate charts with network shock markers. Use the time slider for exact values."></canvas>
+      <label class="scrubber">Inspect time <input id="time" type="range" min="0" max="1" step="0.1" value="0"><output id="readout" for="time"></output></label>
+    </section>
+    <section class="repro" aria-labelledby="repro-title">
+      <h2 id="repro-title">Reproducibility</h2>
+      <dl id="experiment-meta"></dl>
+    </section>
+  </section>
+</main>
+</body>
+</html>
