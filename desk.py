@@ -1,3 +1,4 @@
+import os
 import argparse
 import csv
 import hashlib
@@ -234,10 +235,14 @@ class Desk(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description="Start the streaming replay desk.")
-    parser.add_argument("--port", type=int, default=8000)
+   parser.add_argument(
+    "--port",
+    type=int,
+    default=int(os.environ.get("PORT", 8000))
+)
     parser.add_argument("--trace", type=Path, help="Add a custom network trace to the menu.")
     args = parser.parse_args()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Desk) as server:
+   with ThreadingHTTPServer(("0.0.0.0", args.port), Desk) as server:
         server.traces = dict(TRACES)
         if args.trace:
             server.traces["custom"] = args.trace.resolve()
