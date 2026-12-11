@@ -1,0 +1,34 @@
+# Network Shock Replay
+
+## Overview
+Network Shock Replay is a project that simulates different network conditions and analyzes their impact on real-time video streaming.
+
+## Problem Statement
+Unstable network conditions can cause bandwidth drops, buffering, video quality reduction, and poor streaming experiences.
+
+## Our Solution
+Our project replays different network scenarios and helps users understand how network disruptions affect streaming performance.
+
+## Key Features
+- Six predefined network scenarios
+- Bandwidth visualization
+- Network shock markers
+- Video quality and buffering analysis
+- Recovery analysis
+- Experiment configuration and trace details
+- Export and download functionality
+
+## Technology Stack
+- Python
+- HTML
+- CSS
+- JavaScript
+
+## How to Run
+1. Clone this repository.
+2. Open the project folder in VS Code.
+3. Run `python desk.py`.
+4. Open http://127.0.0.1:8000/ in your browser.
+
+## Project Objective
+To visualize, analyze, and compare streaming performance under different network conditions.
